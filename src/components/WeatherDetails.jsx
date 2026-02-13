@@ -3,7 +3,7 @@ import { Alert, AlertLink, Col, Container, Row } from "react-bootstrap";
 import Spinner from "react-bootstrap/Spinner";
 import { Link, useParams } from "react-router-dom";
 
-function WeatherDetails(props) {
+function WeatherDetails() {
   const [data, setdata] = useState();
   const [futureWeatherData, setfutureWeatherData] = useState();
   const [error, seterror] = useState(false);
@@ -21,7 +21,7 @@ function WeatherDetails(props) {
       .then((data) => {
         setdata(data);
       })
-      .catch((err) => {
+      .catch(() => {
         seterror(true);
       });
   };
@@ -32,7 +32,7 @@ function WeatherDetails(props) {
       .then((data) => {
         setfutureWeatherData(data);
       })
-      .catch((err) => {
+      .catch(() => {
         seterror(true);
       });
   };
