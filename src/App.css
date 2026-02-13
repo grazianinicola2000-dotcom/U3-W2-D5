@@ -1,11 +1,18 @@
 body {
   background-image: url(/public/Background.jpg);
-  /* background-repeat: no-repeat; */
   background-size: cover;
-  /* overflow: hidden; */
   background-attachment: fixed;
 }
 
 .titleContainer {
   background-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+.deleteLocationBtn:hover {
+  color: red;
+}
+
+.alert {
+  left: 25%;
+  top: -100px;
 }

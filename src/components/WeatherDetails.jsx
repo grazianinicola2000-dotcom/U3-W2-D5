@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
-import { Col, Container, Row } from "react-bootstrap";
+import { Alert, AlertLink, Col, Container, Row } from "react-bootstrap";
 import Spinner from "react-bootstrap/Spinner";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 function WeatherDetails(props) {
   const [data, setdata] = useState();
   const [futureWeatherData, setfutureWeatherData] = useState();
+  const [error, seterror] = useState(false);
+
+  const params = useParams();
 
   const weatherUrl = "https://api.openweathermap.org/data/2.5/weather?q=";
   const weatherUrl2 = "&units=metric&appid=39b260eefe4ec135ddb7a7b36fdb2f76";
   const futureWeatherUrl = "https://api.openweathermap.org/data/2.5/forecast?q=";
-  const searchedCity = `${props.city},${props.country}`;
+  const searchedCity = `${params.city},${params.country}`;
 
   const getData = () => {
     fetch(`${weatherUrl}${searchedCity}${weatherUrl2}`)
@@ -19,7 +22,7 @@ function WeatherDetails(props) {
         setdata(data);
       })
       .catch((err) => {
-        console.log("ERROR", err);
+        seterror(true);
       });
   };
 
@@ -30,14 +33,14 @@ function WeatherDetails(props) {
         setfutureWeatherData(data);
       })
       .catch((err) => {
-        console.log("ERROR", err);
+        seterror(true);
       });
   };
 
   useEffect(() => {
     getData();
     getFutureData();
-  }, [props.city]);
+  }, [params.city, params.country]);
 
   return (
     <Container>
@@ -238,10 +241,16 @@ function WeatherDetails(props) {
           </Col>
         </Row>
       ) : (
-        <Spinner animation="grow" variant="primary" />
+        error && (
+          <Alert style={{ width: "500px", marginTop: "200px" }} variant={"danger"}>
+            Something went wrong while loading the weather data. Return to the
+            <Link to="/">Homepage</Link>
+          </Alert>
+        )
       )}
+      {/* <Spinner className="position-absolute start-50 top-50" animation="grow" variant="primary" /> */}
       <Link to="/" className="btn btn-light mt-3 mb-3">
-        <i class="bi bi-arrow-return-left"></i>
+        <i className="bi bi-arrow-return-left"></i>
       </Link>
     </Container>
   );
